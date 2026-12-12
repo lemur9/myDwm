@@ -4,6 +4,10 @@ _utilsDir=$(cd "$(dirname "$0")" && pwd)
 _statusbarDir=$(cd "$(dirname "$0")/../statusbar" && pwd)
 _configHome="${XDG_CONFIG_HOME:-$HOME/.config}"
 
+if [[ "${DWM_USE_SMART_AUDIO:-1}" == 1 ]]; then
+  "$_utilsDir/sound/audioctl" start >/dev/null 2>&1 &
+fi
+
 # 主题组件：都做存在性和重复进程检查，缺少某项不会阻止 dwm 启动。
 if command -v picom >/dev/null 2>&1 && ! pgrep -x picom >/dev/null 2>&1; then
   picom --config "$_configHome/picom/picom.conf" -b

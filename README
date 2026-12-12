@@ -4,6 +4,8 @@ dwm - themed dynamic window manager
 This build includes a coordinated dark glass theme for dwm, Picom, Rofi,
 st and Dunst. See `rice/README.md` for dependencies, installation and
 troubleshooting. The companion status loop is `scripts/statusbar/status.sh`.
+Native smart audio controls: `docs/smart-audio.md`; test scenarios:
+`docs/smart-audio-plan.md`. `make` builds dwm and the C/GTK3 audio controller.
 
 Upstream dwm information
 ------------------------

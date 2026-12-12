@@ -1,0 +1,14 @@
+#!/bin/sh
+# One native executable for CLI, daemon and GTK panel. Build with make audio.
+dir=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd) || exit 1
+binary="$dir/audio/dwm-audio"
+if [ ! -x "$binary" ]; then
+  message="C 版声音控制器尚未编译，请在 $dir 执行 make audio"
+  printf '%s\n' "$message" >&2
+  if [ "${1:-}" != status ] && command -v notify-send >/dev/null 2>&1; then
+    notify-send --app-name=dwm-audio --icon=dialog-error -- "声音控制器未就绪" "$message"
+  fi
+  [ "${1:-}" != status ] || printf ' 音频离线\n'
+  exit 1
+fi
+exec "$binary" "$@"

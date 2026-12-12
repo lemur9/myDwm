@@ -89,6 +89,7 @@ static const Rule rules[] = {
      */
   /* class      instance    title       tags mask     isfloating   monitor */
   { "Gimp",     NULL,       NULL,       0,            1,           -1 },
+  { "DwmAudio", NULL,       NULL,       0,            1,           -1 },
   { "obsidian", NULL,       NULL,       1 << 1,       0,           -1 },
   { "chrome",   NULL,       NULL,       1 << 2,       0,           -1 },
   { "QQ",       NULL,       NULL,       1 << 3,       0,            0 },
@@ -136,7 +137,6 @@ static const char *autostartscript = "$DWM/scripts/utils/autostart.sh";
 
 /* commands spawned when clicking statusbar, the mouse button pressed is exported as BUTTON */
 static const StatusCmd statuscmds[] = {
-  { "notify-send Mouse$BUTTON",                 0 },
   { "$DWM/scripts/statusbar/system.sh",         1 },
   { "$DWM/scripts/statusbar/music.sh",          4 },
   { "$DWM/scripts/statusbar/vol.sh",            6 },
@@ -247,6 +247,10 @@ static const Key keys[] = {
   { MODKEY,                       XK_F2,     spawn,          SHCMD("$DWM/scripts/statusbar/vol.sh change -5") },
   // Win+F3 音量增大5%
   { MODKEY,                       XK_F3,     spawn,          SHCMD("$DWM/scripts/statusbar/vol.sh change +5") },
+  /* 默认设备总音量，独立于智能目标与应用锁定。 */
+  { MODKEY|ShiftMask,             XK_F1,     spawn,          SHCMD("$DWM/scripts/utils/sound/audioctl mute --device") },
+  { MODKEY|ShiftMask,             XK_F2,     spawn,          SHCMD("$DWM/scripts/utils/sound/audioctl adjust -5 --device") },
+  { MODKEY|ShiftMask,             XK_F3,     spawn,          SHCMD("$DWM/scripts/utils/sound/audioctl adjust 5 --device") },
   // Alt+A 截图
   { Mod1Mask,                     XK_a,    spawn,          SHCMD("flameshot gui") },
 
